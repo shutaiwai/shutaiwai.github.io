@@ -21,6 +21,12 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Fredericka+the+Great&family=Montserrat:wght@200;900&family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Zen+Maru+Gothic:wght@500;700&display=swap');
 
+        :root {
+            --label-w: 170px;   /* label column width, shared by every row on every tab */
+            --photo-w: 300px;   /* was 250px */
+            --photo-h: 360px;   /* was 300px (keeps the 5:6 ratio) */
+        }
+
         body {
             background-color: #211622; 
             color: #d1d9e6;
@@ -155,7 +161,7 @@
        
         .grid { 
             display: grid; 
-            grid-template-columns: 220px 1fr; 
+            grid-template-columns: var(--label-w) 1fr; 
             gap: 2rem; 
             margin-bottom: 3rem; 
             align-items: baseline;
@@ -191,8 +197,77 @@
             border-bottom: 1px solid #ffffff; 
         }
 
+        /* ---------- Bio tab: rows on the left, photo on the right ---------- */
+        .bio-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+        .bio-rows {
+            flex: 0 1 calc(var(--label-w) + 2rem + 680px);
+            min-width: 0;
+        }
+        .bio-rows > .grid:last-child { margin-bottom: 0; }
+        .bio-layout .photo-frame { flex: none; }
+        .about-grid .bio-intro { max-width: none; }
+
+        .photo-frame {
+            display: block;
+            align-self: start;
+            width: var(--photo-w);
+            margin-top: 0.4rem;
+        }
+        body.ja .photo-frame { display: block; }
+
+        .photo-frame img,
+        .photo-fallback {
+            width: 100%;
+            height: var(--photo-h);
+            border-radius: 6px;
+            border: 1px solid #3a506b;
+            box-sizing: border-box;
+        }
+        .photo-frame img {
+            display: block;
+            object-fit: cover;
+            object-position: center 30%;  /* move the crop: lower % = show more of the top */
+            background: #2a1d2b;
+        }
+
+        /* Caption under the photo */
+        .photo-credit {
+            margin-top: 0.4rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.03em;
+            color: #6b7a99;
+        }
+
+        /* Placeholder shown only if the image is missing */
+        .photo-fallback {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 4rem;
+            background: #2a1d2b;
+            border-style: dashed;
+        }
+        .photo-frame.no-photo img { display: none; }
+        .photo-frame.no-photo .photo-fallback { display: flex; }
+        .photo-pic.no-photo img { display: none; }
+        .photo-pic.no-photo .photo-fallback { display: flex; }
+
+        /* Medium screens: photo drops under the rows */
+        @media (max-width: 1100px) {
+            .bio-layout { display: block; }
+            .bio-layout .photo-frame { margin-left: calc(var(--label-w) + 2rem); margin-top: 3rem; }
+        }
+
         @media (max-width: 768px) {
             .grid { grid-template-columns: 1fr; gap: 0.5rem; margin-bottom: 2rem; }
+            .bio-layout .photo-frame { margin-left: 0; width: 200px; margin-top: 2rem; }
+            .photo-frame img, .photo-fallback { height: 240px; }
+            .photo-fallback { font-size: 3rem; }
             .name-container { font-size: 3rem; }
             .tabs { gap: 1rem; flex-wrap: wrap; }
             .tab-link { font-size: 1.1rem; }
@@ -222,8 +297,6 @@
     </div>
 
 
-
-    
     <div class="dna-container t-en">
         <svg viewBox="0 0 540 76" preserveAspectRatio="xMidYMid meet" style="width:100%; height:100%;">
 
@@ -232,11 +305,9 @@
                      C 123,48 132,48 140,38 C 148,28 157,28 165,38 C 173,48 182,48 190,38
                      C 198,28 207,28 215,38 C 223,48 232,48 240,38"/>
 
-            
             <circle cx="290" cy="38" r="10" fill="#211622" stroke="#ffbc42" stroke-width="1.5"/>
             <circle cx="370" cy="38" r="10" fill="#211622" stroke="#ffbc42" stroke-width="1.5"/>
 
-            
             <path fill="none" stroke="#5bc0be" stroke-width="2" stroke-linecap="round"
                   d="M 26,45 C 14,42 14,30 26,29 C 38,28 39,39 28,41 C 23,42 24,38 40,38
                      C 48,28 57,28 65,38 C 73,48 82,48 90,38 C 98,28 107,28 115,38
@@ -267,46 +338,74 @@
 
    
     <div id="bio" class="tab-content active">
+      <div class="bio-layout">
+        <div class="bio-rows">
 
-        <div class="grid">
-    <div class="label">
-        <span class="t-en"><span class="l-S">A</span><span class="l-h">b</span><span class="l-u">o</span><span class="l-t">u</span><span class="l-a1">t</span></span>
-        <span class="t-ja">自己紹介</span>
-    </div>
+            <div class="grid about-grid">
+                <div class="label">
+                    <span class="t-en"><span class="l-S">A</span><span class="l-h">b</span><span class="l-u">o</span><span class="l-t">u</span><span class="l-a1">t</span></span>
+                    <span class="t-ja">自己紹介</span>
+                </div>
 
-    <div class="entry bio-intro">
-        <span class="t-en">Hi — I'm Shuta Iwai, a mathematics student at the University of Illinois Urbana-Champaign.
-        On the pure side, I'm interested in <strong>analytic number theory</strong> while on the applied side, I focus on <strong>mathematical biology</strong> and <strong>computational genetics</strong>. More generally, 
-        I enjoy understanding complex systems.</span>
-        
-        <span class="t-ja">はじめまして、岩井秀太です。イリノイ大学アーバナ・シャンペーン校で数学を学んでいます。純粋数学では<strong>解析的整数論</strong>、応用面では<strong>数理生物学と計算遺伝学</strong>の研究をしています。</span>
-    </div>
-    </div>
-        <div class="grid">
-            <div class="label">
-                <span class="t-en"><span class="l-S">A</span><span class="l-h">f</span><span class="l-u">f</span><span class="l-i">i</span><span class="l-a1">l</span><span class="l-I" style="font-size: 0.8em">i</span><span class="l-a2">a</span><span class="l-t">t</span><span class="l-i">i</span><span class="l-o" style="font-family: 'Space Mono'; font-size:0.7em;">o</span><span class="l-n" style="font-family: 'Montserrat'; font-weight:900; font-size:0.75em;">n</span></span>
-                <span class="t-ja">所属</span>
+                <div class="entry bio-intro">
+                    <span class="t-en">Hi — I'm Shuta, a mathematics student at the University of Illinois Urbana-Champaign.
+                        On the pure side, I'm interested in <strong>analytic number theory</strong> while on the applied side, I focus on <strong>mathematical biology and computational genetics</strong>. More generally, 
+                        I enjoy understanding complex systems.</span>
+                    </span>
+                    
+                    <span class="t-ja">はじめまして、岩井秀太です。イリノイ大学アーバナ・シャンペーン校で数学を学んでいます。純粋数学では<strong>解析的整数論</strong>、応用面では<strong>数理生物学と計算遺伝学</strong>の研究をしています。</span>
+                </div>
             </div>
-            <div class="entry">
-                <span class="t-en">University of Illinois Urbana-Champaign, Mathematics</span>
-                <span class="t-ja">イリノイ大学アーバナ・シャンペーン校、数学科</span>
+
+            <div class="grid">
+                <div class="label">
+                    <span class="t-en"><span class="l-S">A</span><span class="l-h">f</span><span class="l-u">f</span><span class="l-i">i</span><span class="l-a1">l</span><span class="l-I" style="font-size: 0.8em">i</span><span class="l-a2">a</span><span class="l-t">t</span><span class="l-i">i</span><span class="l-o" style="font-family: 'Space Mono'; font-size:0.7em;">o</span><span class="l-n" style="font-family: 'Montserrat'; font-weight:900; font-size:0.75em;">n</span></span>
+                    <span class="t-ja">所属</span>
+                </div>
+                <div class="entry">
+                    <span class="t-en">Mathematics, University of Illinois Urbana-Champaign</span>
+                    <span class="t-ja">Mathematics, University of Illinois Urbana-Champaign</span>
+                </div>
             </div>
+
+            <div class="grid">
+                <div class="label">
+                    <span class="t-en"><span class="l-S">E</span><span class="l-h">m</span><span class="l-u">a</span><span class="l-i">i</span><span class="l-t">l</span></span>
+                    <span class="t-ja">メール</span>
+                </div>
+                <div class="entry">
+                    <a href="mailto:siwai2@illinois.edu" class="text-link">
+                        <span class="t-en">siwai_@illinois.edu (replace _ with 2)</span>
+                        <span class="t-ja">siwai_@illinois.edu（_ を 2 に置き換えてください）</span>
+                    </a>
+                </div>
+            </div>
+
         </div>
 
-      
-        <div class="grid">
-            <div class="label">
-                <span class="t-en"><span class="l-S">E</span><span class="l-h">m</span><span class="l-u">a</span><span class="l-i">i</span><span class="l-t">l</span></span>
-                <span class="t-ja">メール</span>
+        <div class="photo-frame">
+            <!-- English photo -->
+            <div class="photo-pic t-en">
+                <img src="Framed_Iwai_Photo.png" alt="Shuta Iwai"
+                     onerror="this.parentElement.classList.add('no-photo')">
+                <div class="photo-fallback">
+                    <span class="l-S">S</span><span class="l-I">I</span>
+                </div>
             </div>
-            <div class="entry">
-               
-                <a href="mailto:siwai2@illinois.edu" class="text-link">
-                    <span class="t-en">siwai_@illinois.edu (replace _ with 2)</span>
-                    <span class="t-ja">siwai_@illinois.edu（_ を 2 に置き換えてください）</span>
-                </a>
+            <!-- Japanese photo -->
+            <div class="photo-pic t-ja block">
+                <img src="IMG_0343.png" alt="Shuta Iwai"
+                     onerror="this.parentElement.classList.add('no-photo')">
+                <div class="photo-fallback">
+                    <span class="l-S">S</span><span class="l-I">I</span>
+                </div>
+            </div>
+            <div class="photo-credit">
+                <span class="t-en">Photo by Dan C</span>
+                <span class="t-ja">Photo of Foellinger Auditorium @ UIUC</span>
             </div>
         </div>
+      </div>
     </div>
 
 
